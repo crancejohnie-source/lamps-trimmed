@@ -370,7 +370,7 @@ async function render(){
     else if(view === "bible") html = await bible(rest[0], rest[1], rest[2]);
     else if(view === "about") html = await about(rest.join("-"));
     else html = await home();
-    main.innerHTML = html + `<div class="foot">${esc(s("app_name"))} · We watch the season. We never set dates. · <a href="#about-privacy">Privacy</a></div>`;
+    main.innerHTML = html + `<div class="foot">${esc(s("app_name"))} · We watch the season. We never set dates. · <a href="#about-privacy">Privacy</a><br>Lamps Trimmed LLC · P.O. Box 734, Madison, MS 39110</div>`;
     const hl = main.querySelector(".v.hl"); if(hl) hl.scrollIntoView({block:"center"}); else window.scrollTo(0,0);
     main.focus({preventScroll:true});
     const bs = document.getElementById("bsel"), cs = document.getElementById("csel");
