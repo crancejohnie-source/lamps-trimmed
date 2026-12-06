@@ -357,14 +357,16 @@ async function about(slug){
 }
 
 async function meet(){
-  const refs = ["Philippians 2:10-11","John 3:16","Romans 3:23","Romans 6:23","Romans 5:8","1 Corinthians 15:3-4","Acts 3:19","Romans 10:9","Luke 9:23","Romans 8:13","2 Corinthians 12:9","2 Corinthians 5:17","Matthew 7:21","John 6:56","Revelation 21:7","John 6:37","2 Corinthians 6:2","Romans 1:16"];
+  const refs = ["Philippians 2:10-11","John 3:16","Jeremiah 29:13","Hebrews 11:6","Romans 3:23","Romans 6:23","Romans 5:8","1 Corinthians 15:3-4","Acts 3:19","Romans 10:9","Luke 9:23","Romans 8:13","2 Corinthians 12:9","2 Corinthians 5:17","Matthew 7:21","John 6:56","Revelation 21:7","John 6:37","2 Corinthians 6:2","Romans 1:16"];
   const got = await Promise.all(refs.map(r => verses(r)));
   const v = Object.fromEntries(refs.map((r, i) => [r, scriptureBlock(got[i])]));
   const teach = async t => `<div class="block"><span class="tag">What we teach</span><p class="big">${await refLinkify(t)}</p></div>`;
   return `<h1>Meet Jesus!</h1>
   ${v["Philippians 2:10-11"]}
   <p class="big">You will stand before Him! You can know Him today!</p>
-  <h2>God loves you!</h2>${v["John 3:16"]}
+  <h2>God loves you, and longs for you to know Him closely!</h2>${v["John 3:16"]}
+  <p class="big">He made the first move. Now He calls you to answer. Seek Him and you will find Him! He makes Himself known to everyone who seeks Him with a whole heart!</p>
+  ${v["Jeremiah 29:13"]}${v["Hebrews 11:6"]}
   <h2>Sin has separated every one of us from Him!</h2>${v["Romans 3:23"]}${v["Romans 6:23"]}
   <h2>Jesus died for you!</h2>${v["Romans 5:8"]}
   <h2>And He rose again!</h2>${v["1 Corinthians 15:3-4"]}
