@@ -7,7 +7,7 @@
 <meta name="description" content="Scripture in its context, beside what is verifiably happening in the world. We watch the season. We never set dates.">
 <meta property="og:title" content="Lamps Trimmed">
 <meta property="og:description" content="Scripture in its context, beside what is verifiably happening in the world. We watch the season. We never set dates.">
-<meta property="og:image" content="https://crancejohnie-source.github.io/lamps-trimmed/og.jpg">
+<meta property="og:image" content="https://lampstrimmed.com/og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E1526">
@@ -183,14 +183,19 @@ function shareBtn(title, url){
 window.doShare = async (title, url) => { try{ if(navigator.share) await navigator.share({ title, url }); else await copyText(url); }catch(e){} };
 window.copyText = async (t, btn) => { try{ await navigator.clipboard.writeText(t); if(btn){ btn.textContent = "Copied"; setTimeout(()=>btn.textContent="Copy link",1500);} }catch(e){} };
 const BASE = location.origin + location.pathname;
+const MEET1 = "Soon you will meet Jesus face to face - at your last breath or at His return.";
+const MEET2 = "You will meet Him as friend or as enemy. Do not be found wanting. Be found ready!";
+const ABOUT_US = "We set no dates. We shine a light on what has happened, what is happening and what is lining up across the world, as carefully as we can, and set the Scripture beside it in its context for you to see. Then take it to God and to His Word yourself, and let the Holy Spirit speak to you. Every fact cites its source. If we get something wrong, we say so in the open and make it right.";
 const PURPOSE = "Lamps Trimmed shows what is happening in the world next to what the Bible says will happen, and sends you to Jesus and to His Word - to see, hear and know for yourself.";
 
 // ---------- views ----------
 async function home(){
-  const [fig, v36, brand, parable] = await Promise.all([verses("Matthew 24:32-34"), verses("Matthew 24:36"), verses(s("brand_verse_ref")), verses("Matthew 25:1-13")]);
+  const [fig, v36, brand, parable, hand] = await Promise.all([verses("Matthew 24:32-34"), verses("Matthew 24:36"), verses(s("brand_verse_ref")), verses("Matthew 25:1-13"), verses("Mark 1:15")]);
   return `
   <div class="hero"><img src="hero.jpg" alt="A clay oil lamp burning on a stone wall above olive trees, with the walls of Jerusalem at dusk"></div>
-  <h1 class="purpose">You will meet Jesus - at His return or at your last breath. Be watchful and ready.</h1>
+  <h1 class="purpose">${MEET1}</h1>
+  <p class="big"><strong>${MEET2}</strong></p>
+  ${scriptureBlock(hand)}
   <p class="big">${PURPOSE}</p>
   <h2>Keep your lamp burning.</h2>
   <p class="big">${esc(s("home_promise"))}</p>
@@ -351,10 +356,11 @@ async function about(slug){
     const extra = slug === "corrections" ? `<form onsubmit="return sendInbox(event,'correction')"><textarea name="body" rows="4" placeholder="What is wrong, and where can we check it?" required aria-label="Correction"></textarea><input type="email" name="email" placeholder="Your email (optional)" aria-label="Email"><input class="hp" name="website" tabindex="-1" autocomplete="off"><button class="primary" type="submit">Send to the editor</button><p class="ok" data-ok hidden>Received. Thank you.</p></form>` : "";
     return `<a href="#about" class="dim" style="text-decoration:none">&larr; About</a><h1 style="margin-top:10px">${esc(p.title)}</h1>${await renderBody(p.body)}${extra}`;
   }
-  const [r, c1, c2, c3] = await Promise.all([verses("Revelation 22:20"), verses("Revelation 3:22"), verses("1 John 5:4"), verses("Matthew 24:13")]);
+  const [r, c1, c2, c3, sheep] = await Promise.all([verses("Revelation 22:20"), verses("Revelation 3:22"), verses("1 John 5:4"), verses("Matthew 24:13"), verses("John 10:27")]);
   return `<h1>About</h1>
-  <div class="card"><div class="tag">Why Lamps Trimmed exists</div><p class="verse" style="margin-top:10px">You will meet Jesus - at His return or at your last breath. Be watchful and ready.</p><p class="big" style="margin:10px 0 0">${PURPOSE}</p></div>
-  <p class="big">${esc(s("about"))}</p>
+  <div class="card"><div class="tag">Why Lamps Trimmed exists</div><p class="verse" style="margin-top:10px">${MEET1} ${MEET2}</p><p class="big" style="margin:10px 0 0">${PURPOSE}</p></div>
+  <p class="big">${ABOUT_US}</p>
+  ${scriptureBlock(sheep)}
   <div class="list">${pages.map(p => `<a href="#about-${p.slug}"><strong>${esc(p.title)}</strong></a>`).join("")}<a href="#study-why-we-watch"><strong>Why we watch. Why we never set dates.</strong></a></div>
   <h2>Ask the editor</h2><p class="muted">Questions come to the editor only. Nothing is posted publicly. Good questions may become a teaching.</p>
   <form onsubmit="return sendInbox(event,'question')"><textarea name="body" rows="4" placeholder="Your question" required aria-label="Question"></textarea><input type="email" name="email" placeholder="Your email (optional)" aria-label="Email"><input class="hp" name="website" tabindex="-1" autocomplete="off"><button class="primary" type="submit">Send</button><p class="ok" data-ok hidden>Received. Thank you.</p></form>
