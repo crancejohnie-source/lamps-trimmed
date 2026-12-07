@@ -85,6 +85,7 @@ form input,form textarea{width:100%}
 .meetbtn{position:fixed;right:14px;bottom:14px;z-index:15;display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#0E1526;text-decoration:none;font-weight:700;font-size:15px;padding:12px 18px;min-height:48px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 .meetbtn[hidden]{display:none}
 .next li{margin:0 0 10px;font-size:17px}
+h1.purpose{font-size:30px;line-height:1.15}
 </style>
 </head>
 <body>
@@ -93,7 +94,7 @@ form input,form textarea{width:100%}
   <div class="bar">
     <a class="brand" href="#home" aria-label="Lamps Trimmed home">
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-1 2.5-3 4-3 6.5a3 3 0 0 0 6 0C15 7 13 5.5 12 3z"/><path d="M7 14h10l-1 4H8l-1-4z"/><path d="M9 18v2h6v-2"/></svg>
-      <span><span class="t">Lamps Trimmed</span><br><span class="s">We watch the season. We never set dates.</span></span>
+      <span><span class="t">Lamps Trimmed</span><br><span class="s">&ldquo;Be ye also ready.&rdquo; - Matthew 24:44</span></span>
     </a>
     <span id="testbadge" class="test" hidden>Test</span>
   </div>
@@ -182,13 +183,16 @@ function shareBtn(title, url){
 window.doShare = async (title, url) => { try{ if(navigator.share) await navigator.share({ title, url }); else await copyText(url); }catch(e){} };
 window.copyText = async (t, btn) => { try{ await navigator.clipboard.writeText(t); if(btn){ btn.textContent = "Copied"; setTimeout(()=>btn.textContent="Copy link",1500);} }catch(e){} };
 const BASE = location.origin + location.pathname;
+const PURPOSE = "Lamps Trimmed shows what is happening in the world next to what the Bible says will happen, and sends you to Jesus and to His Word - to see, hear and know for yourself.";
 
 // ---------- views ----------
 async function home(){
   const [fig, v36, brand, parable] = await Promise.all([verses("Matthew 24:32-34"), verses("Matthew 24:36"), verses(s("brand_verse_ref")), verses("Matthew 25:1-13")]);
   return `
   <div class="hero"><img src="hero.jpg" alt="A clay oil lamp burning on a stone wall above olive trees, with the walls of Jerusalem at dusk"></div>
-  <h1>Keep your lamp burning.</h1>
+  <h1 class="purpose">You will meet Jesus - at His return or at your last breath. Be watchful and ready.</h1>
+  <p class="big">${PURPOSE}</p>
+  <h2>Keep your lamp burning.</h2>
   <p class="big">${esc(s("home_promise"))}</p>
   <div class="cta"><a class="gold" href="#today">This week's watch</a><a class="line" href="#study-why-we-watch">Why we never set dates</a></div>
   <h3>Learn a parable of the fig tree</h3>
@@ -347,13 +351,16 @@ async function about(slug){
     const extra = slug === "corrections" ? `<form onsubmit="return sendInbox(event,'correction')"><textarea name="body" rows="4" placeholder="What is wrong, and where can we check it?" required aria-label="Correction"></textarea><input type="email" name="email" placeholder="Your email (optional)" aria-label="Email"><input class="hp" name="website" tabindex="-1" autocomplete="off"><button class="primary" type="submit">Send to the editor</button><p class="ok" data-ok hidden>Received. Thank you.</p></form>` : "";
     return `<a href="#about" class="dim" style="text-decoration:none">&larr; About</a><h1 style="margin-top:10px">${esc(p.title)}</h1>${await renderBody(p.body)}${extra}`;
   }
-  const r = await verses("Revelation 22:20");
-  return `<h1>About</h1><p class="big">${esc(s("about"))}</p>
+  const [r, c1, c2, c3] = await Promise.all([verses("Revelation 22:20"), verses("Revelation 3:22"), verses("1 John 5:4"), verses("Matthew 24:13")]);
+  return `<h1>About</h1>
+  <div class="card"><div class="tag">Why Lamps Trimmed exists</div><p class="verse" style="margin-top:10px">You will meet Jesus - at His return or at your last breath. Be watchful and ready.</p><p class="big" style="margin:10px 0 0">${PURPOSE}</p></div>
+  <p class="big">${esc(s("about"))}</p>
   <div class="list">${pages.map(p => `<a href="#about-${p.slug}"><strong>${esc(p.title)}</strong></a>`).join("")}<a href="#study-why-we-watch"><strong>Why we watch. Why we never set dates.</strong></a></div>
   <h2>Ask the editor</h2><p class="muted">Questions come to the editor only. Nothing is posted publicly. Good questions may become a teaching.</p>
   <form onsubmit="return sendInbox(event,'question')"><textarea name="body" rows="4" placeholder="Your question" required aria-label="Question"></textarea><input type="email" name="email" placeholder="Your email (optional)" aria-label="Email"><input class="hp" name="website" tabindex="-1" autocomplete="off"><button class="primary" type="submit">Send</button><p class="ok" data-ok hidden>Received. Thank you.</p></form>
   <h3>Keep the lamp lit</h3><p class="muted">Everything here is free and will stay free. A way to support the work is coming.</p>
-  <div class="center" style="margin-top:28px">${scriptureBlock(r)}</div>`;
+  <div style="margin-top:28px">${scriptureBlock(c1)}${scriptureBlock(c2)}${scriptureBlock(c3)}</div>
+  <div class="center" style="margin-top:20px">${scriptureBlock(r)}</div>`;
 }
 
 async function meet(){
